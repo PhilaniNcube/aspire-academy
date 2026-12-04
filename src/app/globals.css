@@ -1,0 +1,184 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+:root {
+  interpolate-size: allow-keywords;
+  scrollbar-gutter: stable;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+
+  /* Surface & Brand Palette (OKLCH) */
+  --white: oklch(1 0 none);
+  --black: oklch(0 0 none);
+  --surface-cream: oklch(0.978 0.014 85);
+  --surface-warm: oklch(0.975 0.011 85);
+  --surface-sand: oklch(0.942 0.018 70);
+  --surface-footer: oklch(0.93 0.018 80);
+
+  --navy-deep: oklch(0.305 0.075 248);
+  --navy-stats: oklch(0.345 0.078 250);
+  --ink-navy: oklch(0.275 0.055 248);
+  --ink-body: oklch(0.42 0.025 248);
+  --ink-muted: oklch(0.55 0.02 248);
+
+  --brand-blue: oklch(0.475 0.115 248);
+  --brand-crimson: oklch(0.525 0.185 8);
+  --brand-amber: oklch(0.745 0.155 62);
+  --brand-gold: oklch(0.79 0.125 72);
+  --peach-tint: oklch(0.89 0.065 72);
+
+  /* Derived Interactive & Structural Colors */
+  --brand-blue-hover: color-mix(in oklch, var(--brand-blue), var(--black) 14%);
+  --brand-amber-hover: color-mix(in oklch, var(--brand-amber), var(--black) 10%);
+  --brand-crimson-hover: color-mix(in oklch, var(--brand-crimson), var(--black) 12%);
+  --border-subtle: color-mix(in oklch, var(--ink-navy) 11%, transparent);
+  --border-strong: color-mix(in oklch, var(--ink-navy) 18%, transparent);
+  --border-on-dark: color-mix(in oklch, var(--white) 16%, transparent);
+  --text-on-dark: color-mix(in oklch, var(--white) 92%, transparent);
+  --text-on-dark-muted: color-mix(in oklch, var(--white) 72%, transparent);
+
+  /* Fluid Type Scale (max <= 2.5x min for WCAG 1.4.4) */
+  --text-hero: clamp(2.45rem, 1.55rem + 3.2vw, 4.1rem);
+  --text-h2: clamp(1.95rem, 1.35rem + 2.1vw, 3rem);
+  --text-h3: clamp(1.3rem, 1.15rem + 0.55vw, 1.6rem);
+  --text-stat: clamp(1.9rem, 1.5rem + 1.4vw, 2.55rem);
+  --text-lead: clamp(0.98rem, 0.93rem + 0.2vw, 1.08rem);
+  --text-body: 0.95rem;
+  --text-eyebrow: 0.6875rem;
+
+  /* Fluid Spacing & Layout */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --content: 70rem;
+  --breakout: 78rem;
+  --space-section: clamp(3.5rem, 2rem + 4.5vw, 5.75rem);
+  --space-block: clamp(1.75rem, 1.1rem + 2vw, 3rem);
+  --header-offset: 6.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-padding-block-start: var(--header-offset);
+  overscroll-behavior-y: none;
+}
+
+@media (any-pointer: coarse) {
+  html {
+    overscroll-behavior-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background-color: var(--surface-cream);
+  color: var(--ink-body);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink-navy);
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: max(2px, 0.08em) solid currentColor;
+  outline-offset: 0.25em;
+}
+
+/* Content grid with breakouts */
+.content-grid {
+  display: grid;
+  grid-template-columns:
+    [full-width-start] minmax(var(--gutter), 1fr)
+    [breakout-start] minmax(0, calc((var(--breakout) - var(--content)) / 2))
+    [content-start] min(100% - var(--gutter) * 2, var(--content)) [content-end]
+    minmax(0, calc((var(--breakout) - var(--content)) / 2)) [breakout-end]
+    minmax(var(--gutter), 1fr) [full-width-end];
+}
+
+:is(.content-grid, .full-width) > * {
+  grid-column: content;
+}
+
+:is(.content-grid, .full-width) > .breakout {
+  grid-column: breakout;
+}
+
+:is(.content-grid, .full-width) > .full-width {
+  grid-column: full-width;
+  display: grid;
+  grid-template-columns: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
