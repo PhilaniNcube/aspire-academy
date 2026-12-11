@@ -17,6 +17,14 @@ export interface ProgrammeItem {
   accent: "blue" | "amber" | "crimson";
 }
 
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  category: string;
+  feature?: boolean;
+}
+
 export const SITE_BRAND = {
   shortTitleTop: "ASPIRE TO BE BEYOND",
   shortTitleBottom: "AMBITIONS ACADEMY",
@@ -30,12 +38,13 @@ export const SITE_BRAND = {
 export const ANNOUNCEMENT_BAR = {
   lead: "Learning close to home.",
   highlight: "Possibility without limits.",
-  location: "Nkandla, Joe Slovo West",
+  location: "Port Elizabeth, Eastern Cape",
 } as const;
 
 export const HEADER_NAV: NavItem[] = [
   { label: "Our purpose", href: "#purpose" },
   { label: "What we do", href: "#programmes" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Community", href: "#community" },
 ];
 
@@ -43,12 +52,12 @@ export const HERO_CONTENT = {
   eyebrow: "A LOCAL ACADEMY WITH A WIDER HORIZON",
   titleStart: "Every learner has a future",
   titleEmphasis: "worth reaching for.",
-  lead: "At Aspire to Be Beyond Ambitions Academy, children and young people in Nkandla find support to keep learning, set their sights higher and take their next step.",
+  lead: "At Aspire to Be Beyond Ambitions Academy, children and young people in Port Elizabeth at large find support to keep learning, set their sights higher and take their next step.",
   primaryCta: { label: "Explore our programmes", href: "#programmes" },
   secondaryCta: { label: "Why we’re here", href: "#purpose" },
   photoQuoteLine1: "Small steps.",
   photoQuoteLine2: "A bigger horizon.",
-  photoLocation: "NKANDLA · JOE SLOVO WEST",
+  photoLocation: "PORT ELIZABETH · EASTERN CAPE",
   badgeLine1: "Aspire",
   badgeLine2: "Higher",
   verticalCaption: "SINCE 2023 · NPO 316-739",
@@ -84,7 +93,7 @@ export const PURPOSE_CONTENT = {
   titleStart: "Education should make",
   titleEmphasis: "more possible.",
   paragraphs: [
-    "In rural and disadvantaged communities, ambition is everywhere — but access to support can be harder to find. Aspire to Be Beyond Ambitions Academy exists to help bridge that gap for children and youth around Nkandla.",
+    "In rural and disadvantaged communities, ambition is everywhere — but access to support can be harder to find. Aspire to Be Beyond Ambitions Academy exists to help bridge that gap for children and youth across Port Elizabeth.",
     "Our mission is to equip young people to pursue their ambitions through education and training. We meet learners where they are, then help them keep moving.",
   ],
   pillars: [
@@ -144,6 +153,71 @@ export const ROOM_TO_LEARN_CONTENT = {
     "Community awareness and skills development",
   ],
 } as const;
+
+export const GALLERY_CONTENT = {
+  eyebrow: "MOMENTS THAT MOVE US FORWARD",
+  titleStart: "The academy,",
+  titleEmphasis: "as it really looks.",
+  note: "Lessons, gatherings and small celebrations from our year together. Select a photograph to see it larger.",
+} as const;
+
+export const GALLERY_IMAGES: GalleryImage[] = [
+  {
+    src: "/images/academy-9.jpeg",
+    alt: "Academy community members standing together on stage with gift bags after a celebration",
+    caption: "A community to celebrate with",
+    category: "Community",
+    feature: true,
+  },
+  {
+    src: "/images/academy-2.jpeg",
+    alt: "Two women smiling over tea and sandwiches at a community gathering",
+    caption: "Tea, sandwiches and good company",
+    category: "Community",
+  },
+  {
+    src: "/images/academy-6.jpeg",
+    alt: "A keynote speaker at a wooden podium beside a projection screen",
+    caption: "A keynote worth listening to",
+    category: "Gatherings",
+  },
+  {
+    src: "/images/academy-11.jpeg",
+    alt: "Community members singing and celebrating together in a hall",
+    caption: "Celebrating together",
+    category: "Community",
+  },
+  {
+    src: "/images/academy-3.jpeg",
+    alt: "Learners seated in rows listening during an academy event",
+    caption: "A room full of learners",
+    category: "Learning",
+  },
+  {
+    src: "/images/academy-10.jpeg",
+    alt: "An audience seated in a hall watching a speaker on stage",
+    caption: "Every seat matters",
+    category: "Gatherings",
+  },
+  {
+    src: "/images/academy-14.jpeg",
+    alt: "Community members gathered under a shelter to hand out parcels",
+    caption: "Support that reaches further",
+    category: "Outreach",
+  },
+  {
+    src: "/images/academy-15.jpeg",
+    alt: "Three women standing together in graduation gowns",
+    caption: "A next step, earned",
+    category: "Recognition",
+  },
+  {
+    src: "/images/academy-13.jpeg",
+    alt: "Framed certificates of appreciation arranged on a table",
+    caption: "Recognising the people behind the work",
+    category: "Recognition",
+  },
+];
 
 export const COMMUNITY_SKILLS_CONTENT = {
   eyebrow: "LEARNING THAT REACHES BEYOND SCHOOL",

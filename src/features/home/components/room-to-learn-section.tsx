@@ -13,12 +13,12 @@ export function RoomToLearnSection() {
         <div className="room-visual">
           <div className="room-orange-card">
             <Image
-              src="/images/room-to-learn-cutout.png"
-              alt="Educators guiding young learners around a shared table"
-              width={1200}
-              height={662}
+              src="/images/academy-4.jpeg"
+              alt="A speaker addressing a hall of seated learners with a presentation on screen"
+              width={1287}
+              height={1236}
               sizes="(max-width: 54rem) 100vw, 46vw"
-              className="room-cutout-img"
+              className="room-photo-img"
             />
           </div>
 

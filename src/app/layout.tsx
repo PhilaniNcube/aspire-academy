@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title:
     "Aspire to Be Beyond Ambitions Academy | Equipping mankind for an everlasting future",
   description:
-    "Aspire to Be Beyond Ambitions Academy (ATBA) supports academic development, Second Chance Matric learners, career guidance, and community skills in Nkandla, Joe Slovo West.",
+    "Aspire to Be Beyond Ambitions Academy (ATBA) supports academic development, Second Chance Matric learners, career guidance, and community skills across Port Elizabeth.",
 };
 
 export default function RootLayout({

@@ -43,10 +43,10 @@ export function HeroSection() {
 
               <div className="hero-photo-frame">
                 <Image
-                  src="/images/hero-classroom.jpg"
-                  alt="Learners seated in a classroom with hands raised during a lesson"
-                  width={1600}
-                  height={795}
+                  src="/images/academy-7.jpeg"
+                  alt="Learners writing in their workbooks around a shared table"
+                  width={960}
+                  height={1280}
                   priority
                   sizes="(max-width: 56rem) 100vw, 48vw"
                   className="hero-photo-img"
