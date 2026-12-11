@@ -1,5 +1,8 @@
-import { FINAL_CTA_CONTENT } from "@/features/home/home-data";
-import { ArrowRightIcon } from "./icons";
+import {
+  FINAL_CTA_CONTENT,
+  REGISTRATION_FORM,
+} from "@/features/home/home-data";
+import { ArrowRightIcon, DownloadIcon } from "./icons";
 
 export function FinalCtaSection() {
   return (
@@ -16,10 +19,21 @@ export function FinalCtaSection() {
           </h2>
         </div>
 
-        <a href={FINAL_CTA_CONTENT.cta.href} className="btn btn--blue">
-          <span>{FINAL_CTA_CONTENT.cta.label}</span>
-          <ArrowRightIcon />
-        </a>
+        <div className="final-cta__actions">
+          <a href={FINAL_CTA_CONTENT.cta.href} className="btn btn--blue">
+            <span>{FINAL_CTA_CONTENT.cta.label}</span>
+            <ArrowRightIcon />
+          </a>
+
+          <a
+            href={REGISTRATION_FORM.href}
+            download={REGISTRATION_FORM.downloadName}
+            className="text-link"
+          >
+            <span>{REGISTRATION_FORM.label}</span>
+            <DownloadIcon />
+          </a>
+        </div>
       </div>
     </section>
   );

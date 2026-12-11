@@ -237,6 +237,12 @@ export const FINAL_CTA_CONTENT = {
   cta: { label: "Connect with ATBA", href: "#contact" },
 } as const;
 
+export const REGISTRATION_FORM = {
+  label: "Download registration form",
+  href: "/documents/registration-form.pdf",
+  downloadName: "ATBA-registration-form.pdf",
+} as const;
+
 export const CONTACT_DETAILS = {
   addressLine1: "Ilithalethu Community Pre-School Building",
   addressLine2: "32568 Ntlane Street, Nkandla, Joe Slovo West, 6220",

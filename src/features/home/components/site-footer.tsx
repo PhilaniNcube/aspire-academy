@@ -1,5 +1,10 @@
 import Image from "next/image";
-import { CONTACT_DETAILS, SITE_BRAND } from "@/features/home/home-data";
+import {
+  CONTACT_DETAILS,
+  REGISTRATION_FORM,
+  SITE_BRAND,
+} from "@/features/home/home-data";
+import { DownloadIcon } from "./icons";
 
 export function SiteFooter() {
   return (
@@ -59,6 +64,15 @@ export function SiteFooter() {
                 {CONTACT_DETAILS.email}
               </a>
             </p>
+
+            <a
+              href={REGISTRATION_FORM.href}
+              download={REGISTRATION_FORM.downloadName}
+              className="footer-form-link"
+            >
+              <DownloadIcon />
+              <span>{REGISTRATION_FORM.label} (PDF)</span>
+            </a>
           </div>
 
           <div className="footer-col">
